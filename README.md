@@ -1,0 +1,33 @@
+# [<img src="https://s3.vpndetection.io/vpndetection-public/brand/mark.svg" alt="VPNDetection" height="28"/>](https://vpndetection.io/) VPNDetection Skill for Viktor
+
+[![license](https://img.shields.io/github/license/vpndetection-io/viktor-skill)](LICENSE)
+
+The official [VPNDetection](https://vpndetection.io) skill for [Viktor](https://viktor.com), the AI employee in Slack and Microsoft Teams. <What it lets Viktor do, in one sentence.>
+
+## Getting Started
+
+Viktor reaches VPNDetection through its hosted MCP server. In Viktor, open Integrations, select Add Custom, choose MCP Server, and enter:
+
+```
+https://mcp.vpndetection.io/mcp
+```
+
+Keep Authentication on Detect automatically and select Connect, then sign in with your VPNDetection account. Then add the skill: on Skills, select Upload skill and drop this repo's `skill` folder.
+
+## What it sends
+
+Viktor sends https://mcp.vpndetection.io/mcp the addresses it checks, under the account you signed in with. The skill itself is plain Markdown and runs nothing. Our privacy policy is at https://vpndetection.io/privacy, and questions go to support@vpndetection.io.
+
+## Other Libraries
+
+There are official VPNDetection client libraries available for many languages including PHP, Python, Go, Java, and Ruby. See our GitHub at https://github.com/vpndetection-io for more.
+
+## About VPNDetection
+
+VPN Detection API: Accurate anonymity detection identifying VPNs, residential proxies, hosting servers, Tor nodes, CDNs, relays and more.
+
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.vpndetection.io/vpndetection-public/brand/logo-dark.svg"><img src="https://s3.vpndetection.io/vpndetection-public/brand/logo.svg" alt="VPNDetection" height="40"/></picture>](https://vpndetection.io/)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
