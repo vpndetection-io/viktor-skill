@@ -1,14 +1,31 @@
 ---
 name: vpndetection
-description: <What the skill does with VPNDetection, in one sentence>. Use when someone <asks for what it answers, in the words they would use>.
+description: Check IP addresses with VPNDetection, one or a whole export of sign-ups, logins, orders or log lines, and say whether each is a VPN, a residential, datacenter, mobile or public proxy, a Tor node, a privacy relay, hosting, a CDN or a bot, and who runs it. Use when someone shares IP addresses, a log or a CSV and asks whether they're anonymized, risky or from a VPN or proxy, or asks for help spotting fraud, abuse or account sharing by network.
 ---
 
-# <What it does, as a title>
+# Check IP addresses with VPNDetection
 
-The tools come from VPNDetection's MCP server, `https://mcp.vpndetection.io/mcp`. If no connected integration offers `lookup_ip`, ask the person to add it: Integrations, Add Custom, MCP Server, that URL, then sign in when asked.
+The tools come from VPNDetection's MCP server, `https://mcp.vpndetection.io/mcp`. If no connected integration offers `lookup_ip`, ask the person to connect it: Integrations, Add Custom, MCP Server, that URL, Authentication left on Detect automatically, then sign in with their VPNDetection account when asked. A free key, with no card, is enough to start. Don't look addresses up any other way.
 
-1. <The first step, naming the tool to call and what to pass it>.
-2. <How to read the answer before concluding anything>.
-3. <What to reply in the thread, and how long a reply can be in a chat>.
+## A few addresses
 
-<What the answer does not say, so Viktor claims no more than the data shows.>
+1. Collect every IPv4 and IPv6 address in the message, the thread or the file, and drop duplicates. If there are none, ask for them.
+2. For one address call `lookup_ip`. For more, call `lookup_ips` once with the whole list: it batches long lists itself, so never loop over `lookup_ip`. If a log line pairs an address with its client's user agent, pass it: `user_agent` on `lookup_ip`, or `user_agents` keyed by address on `lookup_ips`. A list of more than 10 needs a paid plan: on any other key every address comes back `bad_request`, so say so and offer to check the 10 that matter most.
+3. Read `coverage` before you conclude anything. A field in `coverage.not_included` wasn't returned because of the key's plan, which isn't a "no": say "not covered by this key's plan", never "not a VPN". `my_entitlement` shows what the key covers.
+4. An address with `is_bogon: true` is private or reserved. Report it as internal, not as clean.
+5. Reply in the thread you were asked in. One address gets a one-line verdict, then each positive flag with its provider where the result names one. Several get a short table of address, what it is, provider and notes, flagged ones first, then a line counting each category. Past about 20 rows, post the counts and the flagged rows, and attach the full table as a CSV.
+
+## An export or a log
+
+1. Find the client address in each record, not a server or proxy hop, and keep whatever identifies the record (user, email, order ID, timestamp) and any user agent beside it. Say which column you used.
+2. Look up every distinct address with one `lookup_ips` call, as above, and read `coverage` first. A category the key's plan doesn't cover wasn't checked, so never report a record as clean on it.
+3. Join the results back onto the records and sort them by what they are, reading each flag as `references/categories.md` says.
+4. Post a count per category, then the flagged records with their identifying fields, address, category, provider, country and network. Call out what shows only across records: one provider, network or address behind many accounts, or bursts in time. Offer the joined table as a CSV.
+
+## When a lookup fails
+
+- An address whose entry is an error wasn't checked. Show it as unchecked and keep the rest.
+- `unauthorized`: the connection needs signing in again, from Integrations.
+- `quota_exceeded`: the organization's quota is used. Report the address as unchecked, and `my_entitlement` says when the quota resets.
+
+A flag describes the network an address belongs to, not the intent of the person behind it. Present the evidence and leave the call to the person asking, unless they ask you to recommend one.

@@ -2,7 +2,7 @@
 
 [![license](https://img.shields.io/github/license/vpndetection-io/viktor-skill)](LICENSE)
 
-The official [VPNDetection](https://vpndetection.io) skill for [Viktor](https://viktor.com), the AI employee in Slack and Microsoft Teams. <What it lets Viktor do, in one sentence.>
+The official [VPNDetection](https://vpndetection.io) skill for [Viktor](https://viktor.com), the AI employee in Slack and Microsoft Teams. It lets Viktor check IP addresses in a chat, from one address to a whole export of sign-ups or log lines, and say which are VPNs, proxies, Tor, relays or hosting, and who runs them.
 
 ## Getting Started
 
@@ -12,7 +12,7 @@ Viktor reaches VPNDetection through its hosted MCP server. In Viktor, open Integ
 https://mcp.vpndetection.io/mcp
 ```
 
-Keep Authentication on Detect automatically and select Connect, then sign in with your VPNDetection account. Then add the skill: on Skills, select Upload skill and drop this repo's `skill` folder.
+Keep Authentication on Detect automatically and select Connect, then sign in with your VPNDetection account. Then add the skill: on Skills, select Upload skill and drop this repo's `skill` folder, with `vpndetection` as its Folder name.
 
 ## What it sends
 
