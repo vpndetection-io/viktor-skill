@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.1 - 2026-12-21
+
+### Fixes
+
+- Flag glossary: what each ISP proxy confidence means, medium included ([`b5e6a0f`](https://github.com/vpndetection-io/viktor-skill/commit/b5e6a0f68c327c53e983a5b70f0b377126357e54))
+
 ## 1.0.0 - 2026-12-17
 
 ### Features
