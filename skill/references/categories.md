@@ -3,7 +3,7 @@
 - `is_resproxy`, `is_mobproxy`: a residential or mobile proxy. The address looks like a home or phone connection but is resold, which is the strongest signal of the set.
 - `is_vpn`, `is_tor`: a VPN or a Tor node. Deliberate anonymization, common among ordinary privacy-minded people too.
 - `is_dcproxy`, `is_hosting`: a datacenter proxy or a hosting range. Usually automation, scripts or servers rather than a person at a device.
-- `is_ispproxy`, on a paid plan: a proxy server in a datacenter on address space an internet provider registers, so it can pass for a home connection. On its own it's a reason to look closer, not to block. Where the result carries the `ispproxy` detail, `confidence` is `high` where a proxy service is known to sell or run the address, and `low` where it only shares a leased block with such addresses.
+- `is_ispproxy`, on a paid plan: a proxy server in a datacenter on address space an internet provider registers, so it can pass for a home connection. On its own it's a reason to look closer, not to block. Where the result carries the `ispproxy` detail, `confidence` is `high` when the address is surely an ISP proxy, `medium` when it likely is, and `low` when it may be, on evidence too weak to block it on alone.
 - `is_pubproxy`: a public proxy anyone can use for free, read like a datacenter proxy. A recent `pubproxy.last_usable` counts for more than the match alone, since most public proxies work only some of the time.
 - `is_relay`: a privacy relay such as iCloud Private Relay, or a company's web gateway such as Zscaler. Ordinary people with a privacy setting on, or at work. Weigh it lightly.
 - `is_cdn`: a CDN range, usually a service fetching on someone's behalf.
