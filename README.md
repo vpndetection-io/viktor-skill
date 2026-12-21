@@ -1,8 +1,8 @@
-# [<img src="https://s3.vpndetection.io/vpndetection-public/brand/mark.svg" alt="VPNDetection" height="28"/>](https://vpndetection.io/) VPNDetection Skill for Viktor
+# [<img src="https://s3.vpndetection.io/vpndetection-public/brand/mark.svg" alt="VPNDetection" height="28"/>](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill) VPNDetection Skill for Viktor
 
 [![license](https://img.shields.io/github/license/vpndetection-io/viktor-skill)](LICENSE)
 
-The official [VPNDetection](https://vpndetection.io) skill for [Viktor](https://viktor.com), the AI employee in Slack and Microsoft Teams. It lets Viktor check IP addresses in a chat, from one address to a whole export of sign-ups or log lines, and say which are VPNs, proxies, Tor, relays or hosting, and who runs them.
+The official [VPNDetection](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill) skill for [Viktor](https://viktor.com), the AI employee in Slack and Microsoft Teams. It lets Viktor check IP addresses in a chat, from one address to a whole export of sign-ups or log lines, and say which are VPNs, proxies, Tor, relays or hosting, and who runs them.
 
 ## Getting Started
 
@@ -16,7 +16,7 @@ Keep Authentication on Detect automatically and select Connect, then sign in wit
 
 ## What it sends
 
-Viktor sends https://mcp.vpndetection.io/mcp the addresses it checks, under the account you signed in with. The skill itself is plain Markdown and runs nothing. Our privacy policy is at https://vpndetection.io/privacy, and questions go to support@vpndetection.io.
+Viktor sends https://mcp.vpndetection.io/mcp the addresses it checks, under the account you signed in with. The skill itself is plain Markdown and runs nothing. Our privacy policy is at [vpndetection.io/privacy](https://vpndetection.io/privacy?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill), and questions go to support@vpndetection.io.
 
 ## Other Libraries
 
@@ -26,7 +26,7 @@ There are official VPNDetection client libraries available for many languages in
 
 VPN Detection API: Accurate anonymity detection identifying VPNs, residential proxies, hosting servers, Tor nodes, CDNs, relays and more.
 
-[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.vpndetection.io/vpndetection-public/brand/logo-dark.svg"><img src="https://s3.vpndetection.io/vpndetection-public/brand/logo.svg" alt="VPNDetection" height="40"/></picture>](https://vpndetection.io/)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.vpndetection.io/vpndetection-public/brand/logo-dark.svg"><img src="https://s3.vpndetection.io/vpndetection-public/brand/logo.svg" alt="VPNDetection" height="40"/></picture>](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill)
 
 ## License
 
