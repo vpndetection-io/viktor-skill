@@ -5,7 +5,7 @@ description: Check IP addresses with VPNDetection, one or a whole export of sign
 
 # Check IP addresses with VPNDetection
 
-The tools come from VPNDetection's MCP server, `https://mcp.vpndetection.io/mcp`. If no connected integration offers `lookup_ip`, ask the person to connect it: Integrations, Add Custom, MCP Server, that URL, Authentication left on Detect automatically, then sign in with their VPNDetection account when asked. A free key, with no card, is enough to start. Don't look addresses up any other way.
+The tools come from VPNDetection's MCP server, `https://mcp.vpndetection.io/mcp`. If no connected integration offers `lookup_ip`, ask the person to connect it: Integrations, Add Custom, MCP Server, that URL, Authentication left on Detect automatically, then sign in with their VPNDetection account when asked. A free key, with no card, is enough to start. Don't look addresses up any other way. Until it's connected, say that you can't check, and don't describe an address from memory.
 
 ## A few addresses
 
