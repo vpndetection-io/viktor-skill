@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.2 - 2026-12-25
+
+### Fixes
+
+- Write "Tor node" of a Tor address, not "Tor exit": the flag covers every address of Tor's ([`7e7a73f`](https://github.com/vpndetection-io/viktor-skill/commit/7e7a73fb2f7d340d2bd1472994f3e745697e9276))
+- Say that an address can't be checked until VPNDetection is connected, and don't describe it from memory ([`7e7a73f`](https://github.com/vpndetection-io/viktor-skill/commit/7e7a73fb2f7d340d2bd1472994f3e745697e9276))
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixes
