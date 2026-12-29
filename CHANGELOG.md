@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.1 - 2026-12-29
+
+### Fixes
+
+- Count records rather than addresses, and pass a whole file along only when it is short ([`264f4bb`](https://github.com/vpndetection-io/viktor-skill/commit/264f4bba5e8820bd1a7a72d859d65bd6e7bbcff9))
+- Ask before a long list goes past the quota, since that can be billed ([`264f4bb`](https://github.com/vpndetection-io/viktor-skill/commit/264f4bba5e8820bd1a7a72d859d65bd6e7bbcff9))
+
 ## 1.1.0 - 2026-12-29
 
 ### Features
