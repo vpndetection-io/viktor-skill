@@ -2,6 +2,17 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.3 - 2026-12-29
+
+### Fixes
+
+- Count an address under every kind it is, not its first alone ([`62147aa`](https://github.com/vpndetection-io/viktor-skill/commit/62147aa7952831d2afb0b62f954f028d8a0a7e5a))
+- Say how many of a hosting or proxy count are privacy relays ([`035bc05`](https://github.com/vpndetection-io/viktor-skill/commit/035bc0545d4d63b76f56bc6d325f986e128856b1))
+- Say which addresses were never checked, in the CSV too ([`62147aa`](https://github.com/vpndetection-io/viktor-skill/commit/62147aa7952831d2afb0b62f954f028d8a0a7e5a))
+- Say before a whole file goes that a free key has only 10 of its addresses checked, and attach the checked copy rather than its link ([`62147aa`](https://github.com/vpndetection-io/viktor-skill/commit/62147aa7952831d2afb0b62f954f028d8a0a7e5a))
+- Report a client that forges a crawler's user agent, and say when an ISP proxy's operator is only likely ([`62147aa`](https://github.com/vpndetection-io/viktor-skill/commit/62147aa7952831d2afb0b62f954f028d8a0a7e5a))
+- Ask which VPN service was meant when two share a name, and give the total beside a top 10 ([`62147aa`](https://github.com/vpndetection-io/viktor-skill/commit/62147aa7952831d2afb0b62f954f028d8a0a7e5a))
+
 ## 1.1.2 - 2026-12-29
 
 ### Fixes
