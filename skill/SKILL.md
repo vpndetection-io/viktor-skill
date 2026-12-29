@@ -1,6 +1,6 @@
 ---
 name: vpndetection
-description: Check IP addresses with VPNDetection, one or a whole export of sign-ups, logins, orders or log lines, and say whether each is a VPN, a residential, datacenter, mobile or public proxy, a Tor node, a privacy relay, hosting, a CDN or a bot, and who runs it. Use when someone shares IP addresses, a log or a CSV and asks whether they're anonymized, risky or from a VPN or proxy, or asks for help spotting fraud, abuse or account sharing by network.
+description: Check IP addresses with VPNDetection, one or a whole export of sign-ups, logins, orders or log lines, and say whether each is a VPN, a residential, datacenter, mobile or public proxy, a Tor node, a privacy relay, hosting, a CDN or a bot, and who runs it. Use when someone shares IP addresses, a log or a CSV and asks whether they're anonymized, risky or from a VPN or proxy, or asks for help spotting fraud, abuse or account sharing by network, or asks how big a VPN service is.
 ---
 
 # Check IP addresses with VPNDetection
@@ -10,21 +10,28 @@ The tools come from VPNDetection's MCP server, `https://mcp.vpndetection.io/mcp`
 ## A few addresses
 
 1. Collect every IPv4 and IPv6 address in the message, the thread or the file, and drop duplicates. If there are none, ask for them.
-2. For one address call `lookup_ip`. For more, call `lookup_ips` once with the whole list: it batches long lists itself, so never loop over `lookup_ip`. If a log line pairs an address with its client's user agent, pass it: `user_agent` on `lookup_ip`, or `user_agents` keyed by address on `lookup_ips`. A list of more than 10 needs a paid plan: on any other key every address comes back `bad_request`, so say so and offer to check the 10 that matter most.
-3. Read `coverage` before you conclude anything. A field in `coverage.not_included` wasn't returned because of the key's plan, which isn't a "no": say "not covered by this key's plan", never "not a VPN". `my_entitlement` shows what the key covers.
-4. An address with `is_bogon: true` is private or reserved. Report it as internal, not as clean.
-5. Reply in the thread you were asked in. One address gets a one-line verdict, then each positive flag with its provider where the result names one. Several get a short table of address, what it is, provider and notes, flagged ones first, then a line counting each category. Past about 20 rows, post the counts and the flagged rows, and attach the full table as a CSV.
+2. For one address call `lookup_ip`. For more, call `lookup_ips` once with the whole list: it batches long lists itself, so never loop over `lookup_ip`. If a log line pairs an address with its client's user agent, pass it: `user_agent` on `lookup_ip`, or `user_agents` keyed by address on `lookup_ips`. A list of more than 10 needs a paid plan: on any other key all of it comes back refused, so say so and offer to check the 10 that matter most.
+3. A list comes back short: a count for each kind, what the flagged addresses have in common, then a row for each one, flagged first. In a row, `kinds` are the flags in `references/categories.md` without their `is_`, the most telling first, and `also` holds the ones that flag nothing. When the row isn't enough, such as to say when a VPN was last seen there, ask again with those few addresses and `detail: "full"`.
+4. Read `coverage` before you conclude anything. A field in `coverage.not_included` wasn't returned because of the key's plan, which isn't a "no": say "not covered by this key's plan", never "not a VPN". `my_entitlement` shows what the key covers.
+5. An address with `is_bogon: true`, or `bogon` in a row's `also`, is private or reserved. Report it as internal, not as clean.
+6. Reply in the thread you were asked in. One address gets a one-line verdict, then each positive flag with its provider where the result names one. Several get a short table of address, what it is, provider and notes, flagged ones first, then a line counting each category. Past about 20 rows, post the counts and the flagged rows, and attach the full table as a CSV.
 
 ## An export or a log
 
 1. Find the client address in each record, not a server or proxy hop, and keep whatever identifies the record (user, email, order ID, timestamp) and any user agent beside it. Say which column you used.
-2. Look up every distinct address with one `lookup_ips` call, as above, and read `coverage` first. A category the key's plan doesn't cover wasn't checked, so never report a record as clean on it.
-3. Join the results back onto the records and sort them by what they are, reading each flag as `references/categories.md` says.
-4. Post a count per category, then the flagged records with their identifying fields, address, category, provider, country and network. Call out what shows only across records: one provider, network or address behind many accounts, or bursts in time. Offer the joined table as a CSV.
+2. Look up every distinct address with one `lookup_ips` call, as above, and read `coverage` first. The rows stop at 250 and `left_out` counts the rest, so for a longer list pass `detail: "rows"`. A category the key's plan doesn't cover wasn't checked, so never report a record as clean on it.
+3. Join the rows back onto the records and sort them by what they are, reading each flag as `references/categories.md` says.
+4. Post a count per category, then the flagged records with their identifying fields, address, category, provider, country and network. Call out what shows only across records: one provider, network or address behind many accounts (`shared` names what several flagged addresses have in common), or bursts in time. Offer the joined table as a CSV.
+
+You may also be offered `check_file`, which takes the whole file and gives it back as a CSV with the answers added. It sends VPNDetection everything in the file, emails and names included, so ask the person first. Tell them that the file is deleted as soon as it's read, and the checked copy within two days. If they say no, send the addresses alone, as above.
+
+## A VPN by name
+
+`lookup_provider` takes the name of a VPN or a privacy relay and says how many addresses it has, where they are, and how that changed in four weeks. Post the numbers with their day and a link to `page`, where they're published. If it doesn't know for sure which service the name means, `provider` is empty: ask which of `others` they had in mind.
 
 ## When a lookup fails
 
-- An address whose entry is an error wasn't checked. Show it as unchecked and keep the rest.
+- In a list, `errors` says why addresses went unanswered and names the first few. Show those as unchecked and keep the rest.
 - `unauthorized`: the connection needs signing in again, from Integrations.
 - `quota_exceeded`: the organization's quota is used. Report the address as unchecked, and `my_entitlement` says when the quota resets.
 

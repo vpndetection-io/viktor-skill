@@ -16,7 +16,7 @@ Keep Authentication on Detect automatically and select Connect, then sign in wit
 
 ## What it sends
 
-Viktor sends https://mcp.vpndetection.io/mcp the addresses it checks, under the account you signed in with. The skill itself is plain Markdown and runs nothing. Our privacy policy is at [vpndetection.io/privacy](https://vpndetection.io/privacy?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill), and questions go to support@vpndetection.io.
+Viktor sends https://mcp.vpndetection.io/mcp the addresses it checks, the user agent a log gives for one, and the name of a VPN you ask about, under the account you signed in with. It asks you before it sends a whole file. Everything in the file then goes there, and we delete it as soon as it's read, and the checked copy within two days. The skill itself is plain Markdown and runs nothing. Our privacy policy is at [vpndetection.io/privacy](https://vpndetection.io/privacy?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill), and questions go to support@vpndetection.io.
 
 ## Other Libraries
 
