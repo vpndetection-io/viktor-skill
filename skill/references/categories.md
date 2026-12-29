@@ -7,7 +7,7 @@ A list's rows drop the `is_`: `vpn` there is `is_vpn` here.
 - `is_dcproxy`, `is_hosting`: a datacenter proxy or a hosting range. Usually automation, scripts or servers rather than a person at a device.
 - `is_ispproxy`, on a paid plan: a proxy server in a datacenter on address space an internet provider registers, so it can pass for a home connection. Weigh it more softly than a datacenter proxy. Where the result carries the `ispproxy` detail, `confidence` is `high` when the address is surely an ISP proxy, `medium` when it likely is, and `low` where we're less sure than that. Below `high`, `provider_name` is only the likely operator.
 - `is_pubproxy`: a public proxy anyone can use for free, read like a datacenter proxy. A recent `pubproxy.last_usable` counts for more than the match alone, since most public proxies work only some of the time.
-- `is_relay`: a privacy relay such as iCloud Private Relay, or a company's web gateway such as Zscaler. Ordinary people with a privacy setting on, or at work. Weigh it lightly.
+- `is_relay`: a privacy relay such as iCloud Private Relay, or a company's web gateway such as Zscaler. Ordinary people with a privacy setting on, or at work. Weigh it lightly. Its address is often hosting too, and sometimes a proxy, so where a count of either has relays in it, say how many.
 - `is_cdn`: a CDN range, usually a service fetching on someone's behalf.
 - `is_ssh`, `is_smtp`, `is_web`, `is_dns_resolver`: an SSH, mail or web server, or an open DNS resolver, answers on the address. Read it with `is_hosting`: a server, not a person.
 - `is_anycast`: the address is announced from many places at once, as a public resolver's or a CDN's edge is. A person's own connection isn't.
