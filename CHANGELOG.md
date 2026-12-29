@@ -2,6 +2,17 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.0 - 2026-12-29
+
+### Features
+
+- Size up a VPN service by its name ([`247f920`](https://github.com/vpndetection-io/viktor-skill/commit/247f92016b46ace19786391e09c42e9341e468ec))
+- Read a list answered short, and ask before a whole file goes to VPNDetection ([`247f920`](https://github.com/vpndetection-io/viktor-skill/commit/247f92016b46ace19786391e09c42e9341e468ec))
+
+### Fixes
+
+- Flag glossary: say how much an ISP proxy weighs and how sure we are of it, and leave the decision to the reader ([`247f920`](https://github.com/vpndetection-io/viktor-skill/commit/247f92016b46ace19786391e09c42e9341e468ec))
+
 ## 1.0.2 - 2026-12-25
 
 ### Fixes
