@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.2 - 2026-12-29
+
+### Fixes
+
+- Ask before more than 50 lookups go past the quota, and tell a bot that only claims its name ([`b5356d5`](https://github.com/vpndetection-io/viktor-skill/commit/b5356d582b15dfe4a67b9b49df417846634d9445))
+
 ## 1.1.1 - 2026-12-29
 
 ### Fixes
