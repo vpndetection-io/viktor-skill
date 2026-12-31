@@ -9,7 +9,7 @@ A list's rows drop the `is_`: `vpn` there is `is_vpn` here.
 - `is_pubproxy`: a public proxy anyone can use for free, read like a datacenter proxy. A recent `pubproxy.last_usable` counts for more than the match alone, since most public proxies work only some of the time.
 - `is_relay`: a privacy relay such as iCloud Private Relay, or a company's web gateway such as Zscaler. Ordinary people with a privacy setting on, or at work. Weigh it lightly. Its address is often hosting too, and sometimes a proxy, so where a count of either has relays in it, say how many.
 - `is_cdn`: a CDN range, usually a service fetching on someone's behalf.
-- `is_ssh`, `is_smtp`, `is_web`, `is_dns_resolver`: an SSH, mail or web server, or an open DNS resolver, answers on the address. Read it with `is_hosting`: a server, not a person.
+- `is_ssh`, `is_smtp`, `is_web`, `is_dns_resolver`: an SSH, mail, web or DNS server answers on the address. Read it with `is_hosting`: a server, not a person.
 - `is_anycast`: the address is announced from many places at once, as a public resolver's or a CDN's edge is. A person's own connection isn't.
 - `is_carrier`, `is_satellite`: a mobile carrier's or satellite operator's space, named in `carrier.name` or `satellite.provider_name`. Many people share one address there, so several accounts behind one is expected. Neither is anonymization.
 - `is_bittorrent`: a BitTorrent client was seen on the address in the last 90 days. Common at home; on a hosting range, a seedbox or a server. `bittorrent.indexer` true means a DHT indexer rather than people.
