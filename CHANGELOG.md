@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.4 - 2026-12-31
+
+### Fixes
+
+- Say that a DNS server answered on an address. The skill called every such address an open resolver ([`36ef70f`](https://github.com/vpndetection-io/viktor-skill/commit/36ef70fb8ba0e1d6ed9ea524c0b9af62d3b30550))
+
 ## 1.1.3 - 2026-12-29
 
 ### Fixes
